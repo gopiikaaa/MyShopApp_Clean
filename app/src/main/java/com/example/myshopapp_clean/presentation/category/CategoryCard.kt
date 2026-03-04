@@ -46,7 +46,7 @@ fun CategoryCard(
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(10.dp),
         colors = CardDefaults.cardColors(
-            containerColor = DaryGrey
+            containerColor = Grey
         )
     ) {
         Box(
@@ -69,7 +69,7 @@ fun CategoryCard(
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
-                    color = Color.White,
+                    color = Color.Black,
                     style = MaterialTheme.typography.titleMedium
 
                 )
