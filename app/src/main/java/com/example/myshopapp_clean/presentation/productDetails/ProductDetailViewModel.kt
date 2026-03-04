@@ -31,13 +31,18 @@ class ProductDetailViewModel (
     private val _isWishlisted=MutableStateFlow(false)
     val isWishlisted=_isWishlisted.asStateFlow()
 
-    fun loadProduct(id:Int){
+    fun loadProduct(id: Int) {
         viewModelScope.launch {
+
+            // 1️⃣ Load product from API
             val result = productRepository.getProductDetails(id)
             _product.value = result
-        }
 
+            // 2️⃣ ⭐ CHECK wishlist from Room DB (THIS WAS MISSING)
+            _isWishlisted.value = localRepository.isWishlisted(id)
+        }
     }
+
 
     fun addToCart(quantity:Int){
         val item =_product.value?:return
@@ -57,22 +62,26 @@ class ProductDetailViewModel (
 
     }
 
-    fun toggleWishlist(){
-        val item=_product.value?:return
+    fun toggleWishlist() {
+        val item = _product.value ?: return
 
-
-        if(_isWishlisted.value)return
         viewModelScope.launch {
-            localRepository.addToWishlist(
-                WishlistEntity(
-                    productId=item.id,
-                    title=item.title,
-                    price=item.price,
-                    image=item.images.firstOrNull()?:""
+            if (_isWishlisted.value) {
+                localRepository.removeFromWishlist(item.id)
+                _isWishlisted.value = false
+            } else {
+                localRepository.addToWishlist(
+                    WishlistEntity(
+                        productId = item.id,
+                        title = item.title,
+                        price = item.price,
+                        image = item.images.firstOrNull() ?: ""
+                    )
                 )
-            )
-            _isWishlisted.value=true
+                _isWishlisted.value = true
+            }
         }
     }
+
 
 }

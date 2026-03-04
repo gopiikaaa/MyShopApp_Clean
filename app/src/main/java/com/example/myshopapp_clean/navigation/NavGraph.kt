@@ -40,7 +40,7 @@ fun NavGraph(navController : NavHostController){
 
         }
         composable("wishlist"){
-            WishListScreen()
+            WishListScreen( navController = navController)
         }
     }
 }

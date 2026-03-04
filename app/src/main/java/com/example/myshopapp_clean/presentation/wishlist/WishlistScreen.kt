@@ -14,11 +14,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WishListScreen(
-    viewModel: WishlistViewModel=viewModel()
+    viewModel: WishlistViewModel=viewModel(),
+    navController: NavHostController
 ){
     val wishlist by viewModel.wishlistItems.collectAsState()
 
@@ -47,6 +49,9 @@ fun WishListScreen(
                         item=item,
                         onRemove={
                             viewModel.removeFromWishlist(item.productId)
+                        },
+                        onClick={
+                            navController.navigate("productDetails/${item.productId}")
                         }
                     )
                 }

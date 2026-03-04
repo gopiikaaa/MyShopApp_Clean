@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ActionButtons(
     onAddToCart:() -> Unit,
-    onAddToWishlist:() -> Unit
+//    onAddToWishlist:() -> Unit
 ) {
     Row(
         modifier = Modifier.fillMaxWidth()
@@ -32,12 +32,12 @@ fun ActionButtons(
             Text("Add to Cart")
         }
 
-        OutlinedButton(
-            onClick = onAddToWishlist,
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Text("Wishlist")
-        }
+//        OutlinedButton(
+//            onClick = onAddToWishlist,
+//            modifier = Modifier.weight(1f),
+//            shape = RoundedCornerShape(12.dp)
+//        ) {
+//            Text("Wishlist")
+//        }
     }
 }

@@ -27,8 +27,11 @@ fun ProductDetailScreen(
     viewModel: ProductDetailViewModel = viewModel()
 ) {
     val product by viewModel.product.collectAsState()
+
+//    var isWishlisted by remember { mutableStateOf(false) }
+    val isWishlisted by viewModel.isWishlisted.collectAsState()
     var quantity by remember { mutableStateOf(1) }
-    var isWishlisted by remember { mutableStateOf(false) }
+
 
     LaunchedEffect(productId) {
         viewModel.loadProduct(productId)
@@ -138,9 +141,9 @@ fun ProductDetailScreen(
                         viewModel.addToCart(quantity)
                         navController.navigate("cart")
                     },
-                    onAddToWishlist = {
-                       navController.navigate("wishlist")
-                    }
+//                    onAddToWishlist = {
+//                       navController.navigate("wishlist")
+//                    }
                 )
             }
         }

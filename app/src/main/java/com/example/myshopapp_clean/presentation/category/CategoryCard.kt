@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,7 +26,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.myshopapp_clean.domain.model.Category
+import com.example.myshopapp_clean.ui.theme.DaryGrey
+import com.example.myshopapp_clean.ui.theme.Grey
 import com.example.myshopapp_clean.ui.theme.Pink40
+
 import com.example.myshopapp_clean.utils.getCategoryIcon
 
 @Composable
@@ -41,6 +45,9 @@ fun CategoryCard(
             .clickable { onClick() },
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(10.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = DaryGrey
+        )
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -61,7 +68,10 @@ fun CategoryCard(
                     text = category.name,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    maxLines = 2
+                    maxLines = 2,
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleMedium
+
                 )
             }
         }
